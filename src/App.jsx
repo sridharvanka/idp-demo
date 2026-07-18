@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowLeft, ArrowRight, Check, CheckCircle, CirclesThreePlus, Code, FileText,
   Fingerprint, Gauge, LockKey, Play, ShieldCheck, Sparkle, Stack, UserCircle, X
@@ -84,11 +84,15 @@ export function App(){
     <main className="page">
       {!started?<section className="launch-card">
         <div className="launch-mark"><Fingerprint weight="duotone"/></div>
-        <p className="eyebrow">Federation · policy · claims · sessions</p>
-        <h1>Follow one identity transaction.</h1>
-        <p className="lead">See how an identity provider turns an application request and authentication evidence into a trusted, governed session.</p>
-        <div className="scope-note"><ShieldCheck weight="duotone"/><div><strong>Focused purely on the IdP</strong><span>Authenticator internals are treated as evidence, so this journey stays centered on orchestration and trust.</span></div></div>
-        <button className="primary launch-button" onClick={()=>{setStarted(true);setActive(0);setMaxReached(0)}}>Start the transaction <ArrowRight/></button>
+        <p className="eyebrow">Interactive explainer · 5 steps · about 3 minutes</p>
+        <h1>See what happens when you sign in.</h1>
+        <p className="lead">Follow how a company identity system checks an app’s request, recognizes the person signing in, applies security rules, limits the profile data it shares, and creates a trusted session.</p>
+        <div className="scope-note"><ShieldCheck weight="duotone"/><div><strong>The identity provider is the decision-maker behind the sign-in.</strong><span>In this demo, Northstar plays that role. You’ll see what it checks, decides, creates, and continues to govern.</span></div></div>
+        <div className="journey-preview" aria-label="Five stages in this walkthrough">
+          {["Check the app","Find the session","Apply security policy","Choose data to share","Govern the session"].map((label,index)=><div key={label}><span>{index+1}</span><strong>{label}</strong></div>)}
+        </div>
+        <button className="primary launch-button" onClick={()=>{setStarted(true);setActive(0);setMaxReached(0)}}>Walk through the sign-in <ArrowRight/></button>
+        <p className="launch-reassurance">No identity expertise needed · Nothing leaves your browser</p>
       </section>:<section className="explorer">
         <div className="explorer-hero">
           <button className="back-link inline" onClick={()=>setStarted(false)}><ArrowLeft/> Exit transaction</button>
