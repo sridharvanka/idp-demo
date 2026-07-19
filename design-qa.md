@@ -1,59 +1,48 @@
-﻿# Design QA
+﻿# Design QA — Cause-and-Effect Simulator
 
-- Source visual truth: `C:\Users\sridh\Vibe Coding\IDP demo\option-3-reference.png`
-- User-approved evolution: Story Timeline refocused into the Identity Transaction Explorer.
-- Implementation screenshots:
-  - `C:\Users\sridh\Vibe Coding\IDP demo\explorer-launch.png`
-  - `C:\Users\sridh\Vibe Coding\IDP demo\explorer-policy.png`
-  - `C:\Users\sridh\Vibe Coding\IDP demo\explorer-governance.png`
-  - `C:\Users\sridh\Vibe Coding\IDP demo\explorer-mobile.png`
-- Desktop viewport: 1280 × 720.
-- Mobile viewport: 390 × 844.
-- States: launch, adaptive policy decision, claim construction, session governance.
+- Source visual truth: `C:\Users\sridh\.codex\generated_images\019f77a8-ff89-7600-868e-95b5883aa24c\exec-67f5adde-5ad6-4f71-a54f-b5b5fa6e0e1e.png`
+- Implementation screenshot: `C:\Users\sridh\Vibe Coding\IDP demo\simulator-final-1440.png`
+- Combined comparison: `C:\Users\sridh\Vibe Coding\IDP demo\design-comparison-option-2-final.png`
+- Viewport: 1440 × 1024 desktop
+- State: privileged application, unknown device, AAL1 evidence, AAL2 required, passkey step-up not yet completed
 
-## Full-view evidence
+**Findings**
 
-The implementation preserves the selected Story Timeline visual language: centered editorial hero, Cream System palette, one continuous rounded surface, horizontal progressive journey, teal completion states, and inspectable technical detail. The content model intentionally changed from authentication mechanics to the user-approved IdP-only transaction explorer.
+- No actionable P0/P1/P2 mismatches remain.
+- Typography: Archivo and JetBrains Mono preserve the source hierarchy, weights, uppercase metadata, wrapping, and compact UI labels.
+- Spacing and layout: hero, two-column workbench, reasoning chain, decision strip, passkey action, and artifact rail align with the source composition. The implementation uses the existing 1180px Northstar shell, an intentional constraint inherited from Chapter 1.
+- Colors and tokens: cream paper, white surface, emerald action/state color, pale blue evidence state, and warm amber policy state match the source direction and existing product tokens.
+- Image and icon fidelity: the source contains no raster imagery. UI symbols use the existing Phosphor icon library; no placeholder imagery or handmade SVG/CSS icons were introduced.
+- Copy and content: scenario, evidence, policy requirement, locked artifacts, and primary passkey action match the selected concept. Artifact timing is intentionally more causally accurate than the generated mock: audit and token outputs remain locked until successful step-up.
 
-## Focused evidence
+**Comparison history**
 
-- Policy screen: application and device controls, calculated assurance decision, evaluation trace, and progressively unlocked artifacts are all legible and aligned.
-- Governance screen: the five-stage timeline, lifecycle events, final artifact rail, and completion control render without horizontal overflow.
-- Mobile breakpoint: measured viewport width 390px and document scroll width 375px; no horizontal overflow.
+1. Initial pass — P2: scenario controls were rendered as segmented buttons rather than the compact dropdown controls shown in the source. Fix: replaced them with labeled native selects inside matched icon containers. Post-fix evidence: `design-comparison-option-2-final.png`.
+2. Initial pass — P2: Chapter 2 could inherit the prior screen's scroll position. Fix: reset scroll to the top whenever the simulator opens. Post-fix browser evidence: `scrollY: 0` with the Chapter 2 title visible.
 
-## Required fidelity surfaces
+**Focused region comparison**
 
-- Typography: Archivo and JetBrains Mono match the Cream System hierarchy and role separation.
-- Spacing/layout: desktop two-column workbench and mobile single-column collapse preserve readable rhythm.
-- Colors/tokens: shared cream, ink, surface, teal, line, and inset values are used throughout.
-- Assets/icons: Phosphor library icons are used consistently; no placeholder or improvised visual assets.
-- Copy/content: the five stages cover request validation, session resolution, policy evaluation, claim construction, and session governance.
+The full combined image keeps the controls, all three reasoning cards, decision strip, passkey action, and artifact rail readable at the same time, so a separate crop was not needed.
 
-## Interaction verification
+**Primary interactions tested**
 
-- Start/exit transaction: passed.
-- Ordered stage progression and previous-step navigation: passed.
-- Future-stage locking: passed.
-- Progressive artifact unlocking and artifact modal: passed.
-- Application policy and device-context controls: passed.
-- Live AAL/policy decision: passed.
-- Scope toggles and live claim preview: passed.
-- Session-governance completion: passed.
-- Browser console errors: none.
-- Production build: passed.
+- Completed Chapter 1 and entered Chapter 2.
+- Changed application and device context through both controls.
+- Applied safe defaults and observed the existing-session allow state.
+- Opened and cancelled the passkey challenge; confirmed no token was issued.
+- Retried and completed the passkey challenge; confirmed AAL2, token, authentication evidence, and audit artifacts unlocked.
+- Confirmed the browser console contained no warnings or errors.
 
-## Comparison history
+**Follow-up polish**
 
-1. Initial build passed visually but unlocked the IdP session too early and allowed unreached future stages.
-2. Added a maximum-reached transaction state and explicit artifact unlock thresholds.
-3. A missing state declaration caused the transaction branch to render blank; browser testing caught it.
-4. Added the state declaration, rebuilt, reopened a fresh browser tab, and reran the entire transaction successfully.
-5. No actionable P0/P1/P2 issues remain.
+- P3: a future pass could add focus trapping and focus return to the passkey dialog.
 
-## Follow-up polish
+**Implementation Checklist**
 
-- P3: mobile screenshot capture is visually scaled by the in-app browser backend, though DOM measurements confirm no horizontal overflow.
-- P3: a future iteration could add richer failure paths for rejected redirect URIs or denied claim policies.
+- [x] Match the selected visual hierarchy and controls.
+- [x] Preserve the existing Northstar visual system.
+- [x] Implement the causal scenario and passkey path.
+- [x] Verify safe, cancelled, and successful outcomes.
+- [x] Verify production build and browser console.
 
 final result: passed
-
